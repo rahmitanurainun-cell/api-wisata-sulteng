@@ -1,0 +1,161 @@
+{
+  "info": {
+    "name": "Praktikum 6 - Versioning API (Kelompok 7)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "local_url", "value": "http://localhost:3000" },
+    { "key": "api_key", "value": "sulteng-mobile-7f3a9c21" },
+    { "key": "token_editor", "value": "" },
+    { "key": "token_admin", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "00a. Login Editor (Simpan token_editor)",
+      "event": [{
+        "listen": "test",
+        "script": { "exec": ["const r = pm.response.json(); if (r.token) pm.collectionVariables.set('token_editor', r.token);"], "type": "text/javascript" }
+      }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "x-api-key", "value": "{{api_key}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"username\": \"editor\",\n  \"password\": \"kaledo2026\"\n}" },
+        "url": "{{local_url}}/login"
+      }
+    },
+    {
+      "name": "00b. Login Admin (Simpan token_admin)",
+      "event": [{
+        "listen": "test",
+        "script": { "exec": ["const r = pm.response.json(); if (r.token) pm.collectionVariables.set('token_admin', r.token);"], "type": "text/javascript" }
+      }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "x-api-key", "value": "{{api_key}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"tadulako2026\"\n}" },
+        "url": "{{local_url}}/login"
+      }
+    },
+    {
+      "name": "01. GET /destinations/1 tanpa versi/header (400 petunjuk versi)",
+      "request": { "method": "GET", "header": [{ "key": "x-api-key", "value": "{{api_key}}" }], "url": "{{local_url}}/destinations/1" }
+    },
+    {
+      "name": "02. GET /v1/destinations/1 (200 field region + header Sunset)",
+      "request": { "method": "GET", "header": [{ "key": "x-api-key", "value": "{{api_key}}" }], "url": "{{local_url}}/v1/destinations/1" }
+    },
+    {
+      "name": "03. GET /v2/destinations/1 (200 field regionId tanpa Sunset)",
+      "request": { "method": "GET", "header": [{ "key": "x-api-key", "value": "{{api_key}}" }], "url": "{{local_url}}/v2/destinations/1" }
+    },
+    {
+      "name": "04. GET /v1/regions (404)",
+      "request": { "method": "GET", "header": [{ "key": "x-api-key", "value": "{{api_key}}" }], "url": "{{local_url}}/v1/regions" }
+    },
+    {
+      "name": "05. GET /v2/regions/2 (200)",
+      "request": { "method": "GET", "header": [{ "key": "x-api-key", "value": "{{api_key}}" }], "url": "{{local_url}}/v2/regions/2" }
+    },
+    {
+      "name": "06. POST /v1/destinations Body A (201 Location /v1/destinations/6)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-api-key", "value": "{{api_key}}" },
+          { "key": "Authorization", "value": "Bearer {{token_editor}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Air Terjun Wera\",\n  \"region\": \"Sigi\",\n  \"category\": \"alam\"\n}" },
+        "url": "{{local_url}}/v1/destinations"
+      }
+    },
+    {
+      "name": "07. GET /v2/destinations/6 (200 regionId 5)",
+      "request": { "method": "GET", "header": [{ "key": "x-api-key", "value": "{{api_key}}" }], "url": "{{local_url}}/v2/destinations/6" }
+    },
+    {
+      "name": "08. POST /v1/destinations Body B region Atlantis (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-api-key", "value": "{{api_key}}" },
+          { "key": "Authorization", "value": "Bearer {{token_editor}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Air Terjun Wera\",\n  \"region\": \"Atlantis\",\n  \"category\": \"alam\"\n}" },
+        "url": "{{local_url}}/v1/destinations"
+      }
+    },
+    {
+      "name": "09. PUT /v2/destinations/6 Body C (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "x-api-key", "value": "{{api_key}}" },
+          { "key": "Authorization", "value": "Bearer {{token_editor}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Air Terjun Wera\",\n  \"category\": \"air terjun\",\n  \"regionId\": 5\n}" },
+        "url": "{{local_url}}/v2/destinations/6"
+      }
+    },
+    {
+      "name": "10. DELETE /v2/destinations/6 (204)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "x-api-key", "value": "{{api_key}}" },
+          { "key": "Authorization", "value": "Bearer {{token_admin}}" }
+        ],
+        "url": "{{local_url}}/v2/destinations/6"
+      }
+    },
+    {
+      "name": "11. POST /graphql Query A (200)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "x-api-key", "value": "{{api_key}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "graphql", "graphql": { "query": "query {\n  destinations {\n    name\n  }\n}", "variables": "" } },
+        "url": "{{local_url}}/graphql"
+      }
+    },
+    {
+      "name": "12. POST /login Body D (200 token)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "x-api-key", "value": "{{api_key}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"username\": \"editor\",\n  \"password\": \"kaledo2026\"\n}" },
+        "url": "{{local_url}}/login"
+      }
+    },
+    {
+      "name": "Eksperimen 1 - GET /v2/destinations?regionId=3",
+      "request": { "method": "GET", "header": [{ "key": "x-api-key", "value": "{{api_key}}" }], "url": "{{local_url}}/v2/destinations?regionId=3" }
+    },
+    {
+      "name": "Eksperimen 2a - GET /destinations/1 + header x-api-version: 1",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "x-api-key", "value": "{{api_key}}" }, { "key": "x-api-version", "value": "1" }],
+        "url": "{{local_url}}/destinations/1"
+      }
+    },
+    {
+      "name": "Eksperimen 2b - GET /destinations/1 + header x-api-version: 2",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "x-api-key", "value": "{{api_key}}" }, { "key": "x-api-version", "value": "2" }],
+        "url": "{{local_url}}/destinations/1"
+      }
+    },
+    {
+      "name": "Eksperimen 3 - GraphQL windSpeed (deprecated) & windSpeedKmh",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "x-api-key", "value": "{{api_key}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "graphql", "graphql": { "query": "query {\n  destination(id: 5) {\n    name\n    region {\n      name\n      weather {\n        temperature\n        windSpeed\n        windSpeedKmh\n      }\n    }\n  }\n}", "variables": "" } },
+        "url": "{{local_url}}/graphql"
+      }
+    }
+  ]
+}

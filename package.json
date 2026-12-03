@@ -1,0 +1,13 @@
+{
+  "name": "praktikum-6-versioning-git-kelompok7",
+  "version": "2.1.0",
+  "description": "Praktikum 6 Rekayasa API - Versioning API (/v1, /v2, x-api-version) & Git/GitHub (Kelompok 7)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "dev": "node --watch --env-file=.env server.js"
+  },
+  "dependencies": {
+    "graphql": "^16.9.0"
+  }
+}
